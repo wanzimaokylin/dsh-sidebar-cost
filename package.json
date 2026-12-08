@@ -1,0 +1,48 @@
+{
+  "name": "dsh-sidebar-cost",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shows the estimated cost of every session next to its row in the sidebar, computed from that session's cumulative token usage. 在侧栏每个会话行右侧显示该会话的累计消耗金额。",
+  "license": "MIT",
+  "author": "kylin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wanzimaokylin/dsh-sidebar-cost.git"
+  },
+  "homepage": "https://github.com/wanzimaokylin/dsh-sidebar-cost#readme",
+  "bugs": {
+    "url": "https://github.com/wanzimaokylin/dsh-sidebar-cost/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cost",
+    "token",
+    "usage",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
